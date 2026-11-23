@@ -5,9 +5,12 @@ C'è anche un file TypeScript che uso nei miei progetti Angular.
 
 ## Changelog
 
+### 1.5.11
+- aggiunta funzione js_utils -> chunkArray
+
 ### 1.5.10
 - aggiunta funzione MPUtils -> callJsCss
-- 
+ 
 ### 1.5.9
 - aggiunta funzione js_utils -> validaFormattaJSON
 

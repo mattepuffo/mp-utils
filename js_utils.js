@@ -296,3 +296,15 @@ function escapeHtml(text) {
     div.textContent = text;
     return div.innerHTML;
 }
+
+// Splitta un array in N array
+function chunkArray(array, size) {
+    const chunkedArray = [];
+
+    for (let i = 0; i < array.length; i += size) {
+        chunkedArray.push(array.slice(i, i + size));
+    }
+
+    return chunkedArray;
+}
+
