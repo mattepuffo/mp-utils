@@ -5,6 +5,9 @@ C'è anche un file TypeScript che uso nei miei progetti Angular.
 
 ## Changelog
 
+### 1.5.12
+- aggiunta funzione js_utils -> blockCopyPaste
+
 ### 1.5.11
 - aggiunta funzione js_utils -> chunkArray
 

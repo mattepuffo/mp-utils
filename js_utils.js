@@ -308,3 +308,39 @@ function chunkArray(array, size) {
     return chunkedArray;
 }
 
+/**
+ * Blocca il copia/incolla
+ */
+function blockCopyPaste() {
+    // Evita di registrare tutto due volte se la funzione viene chiamata più volte
+    if (document.getElementById('block-copy-paste-style')) return;
+
+    // Inietta il CSS
+    const style = document.createElement('style');
+    style.id = 'block-copy-paste-style';
+    style.textContent = `
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+        input, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            user-select: text;
+        }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+
+    // Blocca copia, taglia e incolla
+    ["copy", "paste", "cut", "contextmenu"].forEach(e => document.addEventListener(e, ev => {
+        ev.preventDefault();
+        console.log("BLOCKED_" + e);
+    }));
+
+    // Blocca il tasto destro del mouse
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Blocca la selezione tramite trascinamento
+    document.addEventListener('selectstart', e => e.preventDefault());
+}
